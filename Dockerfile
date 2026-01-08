@@ -1,9 +1,11 @@
 FROM rust:1-slim-bookworm
 
-WORKDIR /usr/my-epoll
+WORKDIR /usr/epoll
 
 COPY . .
 
-RUN cargo build
+# Build everything once
+RUN cargo build --release
 
-CMD ["cargo", "run", "delayserver"]
+# Default command can be overridden per service
+CMD ["sleep", "infinity"]

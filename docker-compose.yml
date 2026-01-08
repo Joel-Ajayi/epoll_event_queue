@@ -1,17 +1,27 @@
 services:
   delayserver:
     build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: delayserver
     ports:
       - "8080:8080"
+    command: ["cargo", "run", "--release", "-p", "delayserver"]
     networks:
-      - my-epoll-net
+      - epoll-net
 
   epoll:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: epollreactor
     depends_on:
       - delayserver
+    # Execute the specific workspace member
+    command: ["cargo", "run", "--release", "-p", "epollreactor"]
     networks:
-      - my-epoll-net
+      - epoll-net
 
 networks:
-  delayserver_network: {}
+  epoll-net:
+    driver: bridge

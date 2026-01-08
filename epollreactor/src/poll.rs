@@ -1,9 +1,8 @@
 use crate::ffi;
 use std::{
-    io::{self, Error, Result},
+    io::{self, Result},
     net::TcpStream,
     os::fd::AsRawFd,
-    time::Duration,
 };
 
 type Events = Vec<ffi::Event>;
@@ -56,8 +55,8 @@ impl Poll {
         })
     }
 
-    pub fn registry(&mut self) -> &Registry {
-        &self.registry
+    pub fn registry(&mut self) -> &mut Registry {
+        &mut self.registry
     }
 
     pub fn poll(&mut self, events: &mut Events, timeout: Option<i32>) -> Result<()> {
