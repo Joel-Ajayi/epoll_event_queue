@@ -38,8 +38,9 @@ async fn delay(path: web::Path<(u64, String)>) -> impl Responder {
 async fn main() -> std::io::Result<()> {
     let url = env::args()
         .nth(1)
-        .unwrap_or_else(|| String::from("localhost"));
+        .unwrap_or_else(|| String::from("0.0.0.0"));
 
+    println!("Address: {url}");
     println!("{EXPLANATION}");
     HttpServer::new(|| App::new().service(delay))
         .bind((url, 8080))?
