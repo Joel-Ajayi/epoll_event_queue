@@ -1,0 +1,17 @@
+services:
+  delayserver:
+    build:
+    ports:
+      - "8080:8080"
+    networks:
+      - my-epoll-net
+
+  epoll:
+    build: .
+    depends_on:
+      - delayserver
+    networks:
+      - my-epoll-net
+
+networks:
+  delayserver_network: {}
